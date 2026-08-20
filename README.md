@@ -1,6 +1,6 @@
 # itue301-exam-24dce052-b
 
-ITUE301 — Advanced Web Development Frameworks, Open-Book Practical Exam **Set B**.
+ITUE301 — Advanced Web Development Frameworks, Practical Exam **Set B**.
 Full-stack library system (React + Express + MongoDB/Mongoose) covering all
 five tasks: React component architecture, routing & state, a REST API with
 custom middleware, API consumption in React, and Mongoose schema design with
