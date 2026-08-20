@@ -34,7 +34,7 @@ function BorrowPage() {
   }
 
   return (
-    <section className="page">
+    <section className="page borrow-page">
       <h1>Borrow a Book</h1>
 
       {/* Live preview driven entirely by state — proves the controlled

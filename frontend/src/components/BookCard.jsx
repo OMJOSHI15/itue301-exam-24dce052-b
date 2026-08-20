@@ -2,16 +2,19 @@
 // Props: title, author, category, available — all four are displayed,
 // and availability gets a visually distinct treatment (green "Available"
 // pill vs. red "Not Available" pill) depending on its boolean value.
+// Renders as a table row so BooksPage can lay the catalog out as a table.
 function BookCard({ title, author, category, available }) {
   return (
-    <article className="book-card glass">
-      <h3 className="book-card__title">{title}</h3>
-      <p className="book-card__author">by {author}</p>
-      <p className="book-card__category">{category}</p>
-      <span className={`book-card__status book-card__status--${available ? 'available' : 'unavailable'}`}>
-        {available ? 'Available' : 'Not Available'}
-      </span>
-    </article>
+    <tr className="book-row">
+      <td className="book-row__title">{title}</td>
+      <td className="book-row__author">{author}</td>
+      <td className="book-row__category">{category}</td>
+      <td>
+        <span className={`book-card__status book-card__status--${available ? 'available' : 'unavailable'}`}>
+          {available ? 'Available' : 'Not Available'}
+        </span>
+      </td>
+    </tr>
   );
 }
 

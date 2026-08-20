@@ -43,16 +43,28 @@ function BooksPage() {
               No books yet — run <code>npm run seed</code> in the backend to add sample data.
             </p>
           ) : (
-            <div className="book-grid">
-              {data.map((book) => (
-                <BookCard
-                  key={book._id}
-                  title={book.title}
-                  author={book.author}
-                  category={book.category}
-                  available={book.available}
-                />
-              ))}
+            <div className="table-wrap glass">
+              <table className="book-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.map((book) => (
+                    <BookCard
+                      key={book._id}
+                      title={book.title}
+                      author={book.author}
+                      category={book.category}
+                      available={book.available}
+                    />
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
         </>
