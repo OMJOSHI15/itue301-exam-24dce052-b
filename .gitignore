@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Env files — never commit real credentials
+.env
+.env.local
+*.local
+
+# Build output
+dist/
+dist-ssr/
+
+# Local design-hook cache
+.impeccable/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

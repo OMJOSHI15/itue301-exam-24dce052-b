@@ -1,0 +1,251 @@
+.app {
+  min-height: 100vh;
+}
+
+.app__main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ---- navbar ---- */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar__brand {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 8px;
+}
+
+.navbar__link {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.navbar__link:hover {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.navbar__link--active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+/* ---- generic page shell ---- */
+
+.page h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.page__intro {
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+
+.page__empty {
+  color: var(--text-dim);
+  padding: 32px 0;
+}
+
+.home__actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* ---- buttons ---- */
+
+.btn {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #0a0c12;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* ---- book grid / card ---- */
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.book-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.book-card__title {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.book-card__author {
+  color: var(--text-dim);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+
+.book-card__category {
+  color: var(--text-dim);
+  font-size: 12.5px;
+  font-family: var(--mono);
+  margin-bottom: 12px;
+}
+
+.book-card__status {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.book-card__status--available {
+  background: var(--success-dim);
+  color: var(--success);
+}
+
+.book-card__status--unavailable {
+  background: var(--danger-dim);
+  color: var(--danger);
+}
+
+/* ---- borrow form ---- */
+
+.borrow-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.borrow-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+
+.borrow-form__field input {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+}
+
+.borrow-form__field input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.borrow-form__error {
+  color: var(--danger);
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+.borrow-form__success {
+  color: var(--success);
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+/* ---- spinner (shared with error-box below) ---- */
+
+.spinner-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dim);
+  padding: 32px 0;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-box {
+  background: var(--danger-dim);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.error-box__text {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.error-box__retry {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}

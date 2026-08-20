@@ -1,0 +1,64 @@
+:root {
+  --bg: #0d0f14;
+  --panel: #151822;
+  --panel-2: #1b1f2c;
+  --border: #272c3a;
+  --text: #e5e7ef;
+  --text-dim: #8b90a3;
+  --accent: #6c8cff;
+  --accent-dim: rgba(108, 140, 255, 0.14);
+  --success: #3ddc97;
+  --success-dim: rgba(61, 220, 151, 0.14);
+  --danger: #ff6b6b;
+  --danger-dim: rgba(255, 107, 107, 0.14);
+  --warning: #ffb020;
+  --warning-dim: rgba(255, 176, 32, 0.14);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+
+  --sans: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  color-scheme: dark;
+  font: 16px/1.5 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: radial-gradient(circle at 20% -10%, rgba(108, 140, 255, 0.08), transparent 45%), var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--sans);
+  font-weight: 700;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+  font-size: 15px;
+}
