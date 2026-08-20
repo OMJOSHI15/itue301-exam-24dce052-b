@@ -13,6 +13,9 @@ dist-ssr/
 # Local design-hook cache
 .impeccable/
 
+# Personal study notes — not part of the submitted code
+VIVA_PREP.md
+
 # Logs
 logs
 *.log
