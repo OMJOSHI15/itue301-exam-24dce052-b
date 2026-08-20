@@ -20,18 +20,32 @@ async function run() {
 
   console.log('\n--- 1. Valid writes (schema working) ---');
 
-  const book = await Book.findOneAndUpdate(
-    { isbn: '978-0132350884' },
-    {
-      title: 'Clean Code',
-      author: 'Robert C. Martin',
-      category: 'Software Engineering',
-      isbn: '978-0132350884',
-      available: true,
-    },
-    { upsert: true, new: true, setDefaultsOnInsert: true }
-  );
-  console.log('Book upserted:', book.title, book._id.toString());
+  // Small varied catalog so the Books page has something real to render
+  // (title/author/category/available all differ across rows).
+  const CATALOG = [
+    { title: 'Clean Code', author: 'Robert C. Martin', category: 'Software Engineering', isbn: '978-0132350884', available: true },
+    { title: 'The Pragmatic Programmer', author: 'David Thomas & Andrew Hunt', category: 'Software Engineering', isbn: '978-0135957059', available: true },
+    { title: 'Introduction to Algorithms', author: 'Cormen, Leiserson, Rivest, Stein', category: 'Computer Science', isbn: '978-0262046305', available: false },
+    { title: 'Design Patterns', author: 'Gang of Four', category: 'Software Engineering', isbn: '978-0201633610', available: true },
+    { title: 'Eloquent JavaScript', author: 'Marijn Haverbeke', category: 'Web Development', isbn: '978-1593279509', available: true },
+    { title: 'You Don\'t Know JS Yet', author: 'Kyle Simpson', category: 'Web Development', isbn: '978-1091210099', available: false },
+    { title: 'Database System Concepts', author: 'Silberschatz, Korth, Sudarshan', category: 'Databases', isbn: '978-0078022159', available: true },
+    { title: 'Computer Networking', author: 'Kurose & Ross', category: 'Networking', isbn: '978-0136681557', available: true },
+    { title: 'Sapiens', author: 'Yuval Noah Harari', category: 'Non-Fiction', isbn: '978-0062316097', available: false },
+    { title: 'Atomic Habits', author: 'James Clear', category: 'Self-Help', isbn: '978-0735211292', available: true },
+  ];
+
+  const books = [];
+  for (const entry of CATALOG) {
+    const saved = await Book.findOneAndUpdate({ isbn: entry.isbn }, entry, {
+      upsert: true,
+      new: true,
+      setDefaultsOnInsert: true,
+    });
+    books.push(saved);
+  }
+  const book = books[0];
+  console.log(`Books upserted: ${books.length} (e.g. "${book.title}", ${book._id.toString()})`);
 
   const member = await Member.findOneAndUpdate(
     { email: 'demo.student@charusat.edu.in' },

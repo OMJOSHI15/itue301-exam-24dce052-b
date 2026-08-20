@@ -4,7 +4,7 @@
 // pill vs. red "Not Available" pill) depending on its boolean value.
 function BookCard({ title, author, category, available }) {
   return (
-    <article className="book-card">
+    <article className="book-card glass">
       <h3 className="book-card__title">{title}</h3>
       <p className="book-card__author">by {author}</p>
       <p className="book-card__category">{category}</p>

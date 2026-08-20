@@ -45,7 +45,7 @@ function BorrowPage() {
           : 'Fill in the form below to record a new borrowing.'}
       </p>
 
-      <form className="borrow-form" onSubmit={handleSubmit}>
+      <form className="borrow-form glass" onSubmit={handleSubmit}>
         <label className="borrow-form__field">
           Member name
           <input
